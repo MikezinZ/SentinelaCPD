@@ -209,10 +209,8 @@ export function DeviceHistoryScreen() {
                 accessibilityRole="button"
                 accessibilityState={{ selected: active }}
                 accessibilityLabel={`Período ${range.label}`}
-                style={{ minHeight: 44 }}
-                className={`flex-1 items-center justify-center rounded-xl py-2 ${
-                  active ? 'bg-white shadow-sm' : ''
-                }`}
+                style={{ minHeight: 44, backgroundColor: active ? '#ffffff' : 'transparent' }}
+                className="flex-1 items-center justify-center rounded-xl py-2"
               >
                 <Text
                   className={`text-xs font-extrabold ${
@@ -311,7 +309,7 @@ export function DeviceHistoryScreen() {
               <View className="flex-row items-start gap-2 mt-3 pt-3 border-t border-slate-100">
                 <Clock3 size={15} color="#b45309" />
                 <Text className="flex-1 text-xs text-slate-600 leading-relaxed">
-                  As quebras na linha e faixas tracejadas em âmbar indicam lacunas reais de pacotes. O gráfico nunca interpola intervalos sem dados válidos.
+                  As quebras na linha e as faixas em âmbar indicam intervalos sem leitura válida para a métrica selecionada.
                 </Text>
               </View>
             </Card>
