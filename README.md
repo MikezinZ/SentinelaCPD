@@ -822,6 +822,7 @@ Alternativas avaliadas: **MongoDB** foi descartado porque os dados têm estrutur
 | Dashboard web com o dispositivo real: temperatura, umidade e corrente em tempo real (29/11/2026) | ![Dashboard com o dispositivo real](images/dashboard_dispositivo_real.jpg) |
 | App mobile ao lado do protótipo ligado, recebendo as leituras a cada 5 s | ![App e protótipo](images/funcionando_app.jpg) |
 | Telegram: aviso de dispositivo sem dados e de retorno, no teste de desligar e religar a placa | ![Alertas no Telegram](images/telegram_alertas.jpg) |
+| **OTA na placa real:** atualização 0.4.0 → 0.4.1 pela dashboard, concluída e confirmada pela telemetria do próprio dispositivo (30/11/2026) | ![OTA concluída na placa real](images/dashboard_ota_concluida.jpg) |
 
 Testes automatizados: `tests/plataforma/teste_plataforma.py` (32 verificações), `web/tests` (7), `tests/firmware/*.cpp` (5 programas).
 
