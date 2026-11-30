@@ -53,7 +53,7 @@
           <article class="card"><span class="card-badge success">Implementado no repositório</span><h3>Administração e atualização remota</h3><p>Dashboard com gestão de usuários e dispositivos e atualização de firmware pela plataforma (OTA com SHA-256, anti-downgrade e rollback). Broker MQTT com usuário, senha e ACL por tópico.</p></article>
           <article class="card"><span class="card-badge pending">Validação pendente</span><h3>Bateria e fonte</h3><p>Continuidade e autonomia da bateria, circuito de monitoramento da fonte (PC817) e calibração da corrente precisam de ensaios integrados na placa.</p></article>
         </div>
-        <p class="page-note">Página de apresentação do projeto. Os registros de bancada abaixo são históricos; este site não recebe telemetria ao vivo. Atualizado em <time datetime="2026-11-24">24 de novembro de 2026</time>.</p>
+        <p class="page-note">Página de apresentação do projeto. Os registros de bancada abaixo são históricos; este site não recebe telemetria ao vivo. Atualizado em <time datetime="2026-11-30">30 de novembro de 2026</time>.</p>
         <a class="text-link" href="images/banner_sentinelacpd.jpg" target="_blank" rel="noopener noreferrer">Abrir o banner do projeto ↗</a>
       </div>
     </section>
@@ -89,6 +89,16 @@
     <section id="dispositivo" class="section">
       <div class="container">
         <div class="section-header"><span class="eyebrow">02 / Dispositivos</span><h2 class="section-title">Coleta autônoma na borda.</h2><p class="section-subtitle">O firmware executa no ESP32 sem exigir um computador conectado durante a operação.</p></div>
+        <div class="section-header evidence-heading"><h2 class="section-title">Protótipo montado</h2><p class="section-subtitle">Case impressa em 3D, montada em 29 de novembro de 2026. Cada sensor tem sua câmara.</p></div>
+        <div class="cards-grid two-cols fixed-two mb-lg">
+          <figure class="evidence-card"><div class="evidence-image-wrapper"><img src="images/prototipo_fechado.jpg" alt="Case do SentinelaCPD fechada" class="evidence-img" loading="lazy"></div><figcaption class="evidence-caption"><h3>Case fechada</h3><p>Câmara de corrente, corpo principal com LED de status e câmara ventilada do DHT22.</p></figcaption></figure>
+          <figure class="evidence-card"><div class="evidence-image-wrapper"><img src="images/prototipo_aberto.jpg" alt="Case aberta com ESP32, protoboard, DHT22 e ZMCT103C" class="evidence-img" loading="lazy"></div><figcaption class="evidence-caption"><h3>Case aberta</h3><p>ESP32 com suporte 18650, protoboard de interligação e as câmaras dos sensores.</p></figcaption></figure>
+          <figure class="evidence-card"><div class="evidence-image-wrapper"><img src="images/camara_dht22.jpg" alt="Câmara do DHT22 com fendas de ventilação" class="evidence-img" loading="lazy"></div><figcaption class="evidence-caption"><h3>Câmara do DHT22</h3><p>Fendas de ventilação e parede que separa o sensor do calor da placa.</p></figcaption></figure>
+          <figure class="evidence-card"><div class="evidence-image-wrapper"><img src="images/camara_zmct103c.jpg" alt="Câmara do ZMCT103C com a fase passando pelo toroide" class="evidence-img" loading="lazy"></div><figcaption class="evidence-caption"><h3>Câmara do ZMCT103C</h3><p>Só a fase atravessa o toroide: medição de corrente sem contato elétrico.</p></figcaption></figure>
+          <figure class="evidence-card"><div class="evidence-image-wrapper"><img src="images/bateria_18650.jpg" alt="Fundo da case com a bateria 18650 à mostra" class="evidence-img" loading="lazy"></div><figcaption class="evidence-caption"><h3>Acesso à bateria</h3><p>A 18650 é trocada por baixo, sem abrir a case.</p></figcaption></figure>
+          <figure class="evidence-card"><div class="evidence-image-wrapper"><img src="images/tampa_bateria.jpg" alt="Fundo da case com a tampa da bateria fechada" class="evidence-img" loading="lazy"></div><figcaption class="evidence-caption"><h3>Tampa e fixação</h3><p>Tampa parafusada e furos para pendurar na parede ou no rack.</p></figcaption></figure>
+        </div>
+        <p class="page-note">Nas fotos, o dispositivo está alimentado pelo USB. Bateria e detecção de queda de fonte ainda dependem de ensaio integrado.</p>
         <div class="cards-grid two-cols mb-lg">
           <article class="card"><span class="card-badge success">Firmware</span><h3>Coleta separada da comunicação</h3><p>Uma tarefa FreeRTOS produz amostras a cada 5 segundos. Outra parte do programa atende Wi-Fi, portal e MQTT. As tentativas de conexão não são pré-condição para coletar sensores.</p><p class="card-note">A fila mantém somente a última amostra. Ainda não há histórico persistente das medições offline.</p></article>
           <article class="card"><span class="card-badge info">Configuração local</span><h3>Troca de Wi-Fi pelo celular</h3><p>Com o firmware iniciado, segurar BOOT por pelo menos 5 segundos reabre o portal protegido. A rede anterior permanece salva até a nova conectar e obter IP.</p><p class="card-note">Função implementada; exige validação na placa. Use BOOT após iniciar, sem pressionar EN junto.</p></article>
@@ -139,6 +149,12 @@
           <a href="https://github.com/MikezinZ/SentinelaCPD/tree/main/api" target="_blank" rel="noopener noreferrer">API da plataforma ↗</a>
         </div>
 
+        <div class="section-header evidence-heading"><h2 class="section-title">Funcionando com o dispositivo real</h2><p class="section-subtitle">Registros de 29 de novembro de 2026, com o protótipo montado na case.</p></div>
+        <div class="cards-grid two-cols fixed-two mb-lg">
+          <figure class="evidence-card"><div class="evidence-image-wrapper"><img src="images/funcionando_app.jpg" alt="App mobile ao lado do protótipo ligado" class="evidence-img" loading="lazy"></div><figcaption class="evidence-caption"><h3>App e protótipo</h3><p>O app mostra o dispositivo como Recente, com temperatura, umidade e corrente atualizadas a cada 5 s.</p></figcaption></figure>
+          <figure class="evidence-card"><div class="evidence-image-wrapper"><img src="images/dashboard_dispositivo_real.jpg" alt="Dashboard web com o dispositivo real" class="evidence-img" loading="lazy"></div><figcaption class="evidence-caption"><h3>Dashboard web</h3><p>Visão geral do CPD com o mesmo dispositivo e suas leituras.</p></figcaption></figure>
+          <figure class="evidence-card"><div class="evidence-image-wrapper"><img src="images/telegram_alertas.jpg" alt="Alertas do SentinelaCPD no Telegram" class="evidence-img" loading="lazy"></div><figcaption class="evidence-caption"><h3>Alertas no Telegram</h3><p>Ao desligar a placa, chega o aviso de dispositivo sem dados; ao religar, o aviso de retorno.</p></figcaption></figure>
+        </div>
         <div class="cards-grid two-cols fixed-two mb-lg">
           <figure class="evidence-card"><div class="evidence-image-wrapper"><img src="images/dashboard_firmware_ota.png" alt="Tela de atualização de firmware do dashboard" class="evidence-img" loading="lazy"></div><figcaption class="evidence-caption"><h3>Dashboard › Firmware (OTA)</h3><p>Envio do .bin, versões disponíveis, instalação e histórico de cada atualização, informado pelo próprio dispositivo.</p></figcaption></figure>
           <figure class="evidence-card"><div class="evidence-image-wrapper"><img src="images/dashboard_administracao.png" alt="Tela de administração de usuários e dispositivos" class="evidence-img" loading="lazy"></div><figcaption class="evidence-caption"><h3>Dashboard › Usuários e dispositivos</h3><p>Cadastro e perfis de usuários; vínculo, nome, local e ativação dos dispositivos.</p></figcaption></figure>

@@ -295,6 +295,21 @@ Com $K = 0{,}00055$ (valor de exemplo em `config.example.h`), esse limiar equiva
 
 > ⚠️ **Segurança:** o teste envolve tensão de rede (220 V AC). Mantenha emendas e conexões do cabo de carga isoladas e afastadas da protoboard e do notebook. Nunca manipule o circuito energizado.
 
+### Protótipo montado (entrega final)
+
+Dispositivo montado na case impressa em 3D (PLA), em 29/11/2026. Cada sensor fica em uma câmara própria: o DHT22 separado do calor do ESP32 e o ZMCT103C junto da entrada do circuito AC.
+
+| | |
+| --- | --- |
+| ![Case fechada](images/prototipo_fechado.jpg) | ![Case aberta](images/prototipo_aberto.jpg) |
+| **Case fechada:** câmara de corrente à esquerda, corpo principal com o furo do LED de status e a câmara ventilada do DHT22 à direita. | **Case aberta:** ESP32 com suporte 18650, protoboard de interligação, câmara do ZMCT103C (acima) e do DHT22 (abaixo). |
+| ![Câmara do DHT22](images/camara_dht22.jpg) | ![Câmara do ZMCT103C](images/camara_zmct103c.jpg) |
+| **Câmara do DHT22:** fendas de ventilação nas laterais e parede separando o sensor da placa, para a leitura não ser afetada pelo calor do ESP32. | **Câmara do ZMCT103C:** só a fase atravessa o toroide; a carga é ligada por conectores de alavanca, sem contato elétrico com o sensor. |
+| ![Bateria 18650](images/bateria_18650.jpg) | ![Tampa da bateria](images/tampa_bateria.jpg) |
+| **Fundo da case aberto:** a bateria 18650 é acessada por baixo, sem abrir a case. | **Tampa da bateria fechada**, com furos de fixação na parede (buracos de fechadura). |
+
+> A alimentação por bateria e a detecção de queda de fonte (PC817) ainda precisam de ensaio integrado; nas fotos, o dispositivo está alimentado pelo USB.
+
 ---
 
 ## Esquemático e circuito eletrônico
@@ -804,6 +819,9 @@ Alternativas avaliadas: **MongoDB** foi descartado porque os dados têm estrutur
 | --- | --- |
 | Dashboard › Firmware (OTA): envio, versões, instalação e histórico (ambiente de teste) | ![Firmware OTA](images/dashboard_firmware_ota.png) |
 | Dashboard › Administração: usuários e dispositivos (ambiente de teste) | ![Administração](images/dashboard_administracao.png) |
+| Dashboard web com o dispositivo real: temperatura, umidade e corrente em tempo real (29/11/2026) | ![Dashboard com o dispositivo real](images/dashboard_dispositivo_real.jpg) |
+| App mobile ao lado do protótipo ligado, recebendo as leituras a cada 5 s | ![App e protótipo](images/funcionando_app.jpg) |
+| Telegram: aviso de dispositivo sem dados e de retorno, no teste de desligar e religar a placa | ![Alertas no Telegram](images/telegram_alertas.jpg) |
 
 Testes automatizados: `tests/plataforma/teste_plataforma.py` (32 verificações), `web/tests` (7), `tests/firmware/*.cpp` (5 programas).
 
